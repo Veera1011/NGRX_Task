@@ -1,0 +1,15 @@
+<ng-container *ngIf="light$ | async as light">
+  <p>
+    Status:
+    <i
+      class="fa-solid fa-lightbulb fa-2xl"
+      [style.color]="light.lightState">
+    </i>
+    {{ light.lightState }}
+  </p>
+
+  <p>Toggled {{ light.count }} times</p>
+  <button (click)="turnon()">on</button>
+  <button (click)="turnoff()">off</button>
+  <button (click)="toggle()">toggle</button>
+</ng-container>

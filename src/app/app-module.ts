@@ -3,14 +3,21 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
+import { Switch } from './switch/switch';
+import { StoreModule } from '@ngrx/store';
+import { reducer } from './switch/switch.reducers';
+import { Toggle } from './toggle/toggle';
 
 @NgModule({
   declarations: [
-    App
+    App,
+    Switch,
+    Toggle
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    StoreModule.forRoot({light:reducer})
   ],
   providers: [
     provideBrowserGlobalErrorListeners()
